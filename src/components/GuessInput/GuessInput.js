@@ -1,19 +1,15 @@
 import React from 'react';
 
-function GuessInput() {
-  const [guess, setGuess] = React.useState('');
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    console.info({ guess });
-    setGuess('');
-  }
+function GuessInput({ handleSubmitGuess }) {
+  const [currentGuess, setCurrentGuess] = React.useState('');
 
   return (
     <div>
       <form
         onSubmit={(event) => {
-          handleSubmit(guess);
+          event.preventDefault();
+          handleSubmitGuess(currentGuess);
+          setCurrentGuess('');
         }}
         className='guess-input-wrapper'
       >
@@ -21,12 +17,12 @@ function GuessInput() {
         <input
           id='guess-input'
           type='text'
-          value={guess}
+          value={currentGuess}
           required
           pattern='[A-Za-z]{5}'
           title='Please enter 5 letter words.'
           onChange={(event) => {
-            setGuess(event.target.value.toUpperCase());
+            setCurrentGuess(event.target.value.toUpperCase());
           }}
         />
       </form>
