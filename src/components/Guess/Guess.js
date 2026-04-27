@@ -21,13 +21,6 @@ function Guess({ word }) {
       ))}
     </p>
   );
-  // <p className='guess'>
-  //   {range(5).map((i) => (
-  //     <span key={i} className='cell'>
-  //       {word[i] || ''}
-  //     </span>
-  //   ))}
-  // </p>
 }
 
 export default Guess;

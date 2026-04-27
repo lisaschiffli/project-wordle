@@ -1,6 +1,6 @@
 import React from 'react';
 
-function GuessInput({ handleSubmitGuess }) {
+function GuessInput({ gameStatus, handleSubmitGuess }) {
   const [currentGuess, setCurrentGuess] = React.useState('');
 
   return (
@@ -13,18 +13,20 @@ function GuessInput({ handleSubmitGuess }) {
         }}
         className='guess-input-wrapper'
       >
-        <label htmlFor='guess-input'>Enter guess:</label>
-        <input
-          id='guess-input'
-          type='text'
-          value={currentGuess}
-          required
-          pattern='[A-Za-z]{5}'
-          title='Please enter 5 letter words.'
-          onChange={(event) => {
-            setCurrentGuess(event.target.value.toUpperCase());
-          }}
-        />
+        <fieldset disabled={gameStatus.status !== 'running'}>
+          <label htmlFor='guess-input'>Enter guess:</label>
+          <input
+            id='guess-input'
+            type='text'
+            value={currentGuess}
+            required
+            pattern='[A-Za-z]{5}'
+            title='Please enter 5 letter words.'
+            onChange={(event) => {
+              setCurrentGuess(event.target.value.toUpperCase());
+            }}
+          />
+        </fieldset>
       </form>
     </div>
   );
